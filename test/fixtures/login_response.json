@@ -1,0 +1,84 @@
+{
+  "statusCode": 200,
+  "message": "",
+  "data": {
+    "refreshToken": "<redacted-jwt>",
+    "authToken": "<redacted-jwt>",
+    "notification": {
+      "count": 0,
+      "summary": null
+    },
+    "modules": [
+      {
+        "module_id": 1,
+        "role_id": "18",
+        "role_short_code": null,
+        "module_name": "Administration",
+        "secend_div_class": "bg-primary",
+        "icon_class": "fab fa-autoprefixer",
+        "title": "Administration & Security",
+        "url": "adm",
+        "display_order": 1
+      },
+      {
+        "module_id": 2,
+        "role_id": "19",
+        "role_short_code": null,
+        "module_name": "Global Setup",
+        "secend_div_class": "bg-secondary",
+        "icon_class": "fas fa-globe",
+        "title": "Global Setup",
+        "url": "gs",
+        "display_order": 2
+      },
+      {
+        "module_id": 3,
+        "role_id": "20",
+        "role_short_code": null,
+        "module_name": "Human Resources",
+        "secend_div_class": "bg-success",
+        "icon_class": "fa fa-users",
+        "title": "Human Resources Management System",
+        "url": "hr",
+        "display_order": 3
+      },
+      {
+        "module_id": 4,
+        "role_id": "27",
+        "role_short_code": null,
+        "module_name": "Micro Finance",
+        "secend_div_class": "bg-warning",
+        "icon_class": "fa fa-university ",
+        "title": "Micro Finance Management System",
+        "url": "mf",
+        "display_order": 4
+      },
+      {
+        "module_id": 6,
+        "role_id": "22,31",
+        "role_short_code": null,
+        "module_name": "Accounts",
+        "secend_div_class": "bg-info",
+        "icon_class": "fa-brands fa-accusoft",
+        "title": "Accounts Management system",
+        "url": "ac",
+        "display_order": 6
+      }
+    ],
+    "personal": {
+      "userId": "4899",
+      "employeeId": 605,
+      "office_type_id": 6,
+      "office_type": "Branch",
+      "emp_code": "4899",
+      "emp_name": "Omer Faruk ",
+      "office_id": 93,
+      "office_name": "204420 - Sonarpara",
+      "email": "sonarpara@coastbd.net",
+      "department": "Micro Finance Program",
+      "designation": "Branch Accountant",
+      "image_url": ""
+    },
+    "isPrivilegedUser": false
+  }
+}

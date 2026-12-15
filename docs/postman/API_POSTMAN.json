@@ -1,0 +1,1265 @@
+{
+  "info": {
+    "_postman_id": "6896dd50-d23f-419f-898d-3ebb78490b7a",
+    "name": "COAST MFI API test (mobile app flow)",
+    "description": "End-to-end test of the COAST MFI API, in the same order the mobile app calls it. Built 05 Oct 2026 from the live server's behaviour (docs/out/COAST_MFI_API_Reference.md), not from the vendor spec.\n\nHOW TO RUN\n1. Collection > Variables: set `password` (and `userId` if not 4899). Save.\n2. Run the folders in order 1 > 2 > 3, or use the Collection Runner. Each request saves what the next one needs.\n3. Open the Postman Console (View > Show Postman Console) to see what was picked and logged.\n\nWRITES ARE OFF BY DEFAULT. There is no test server: `member/Create`, `collection/single` and `collection/bulk` write real records on production. They are skipped unless the collection variable `allowWrites` is `true`.\n\nTWO PORTS: 800 = login + member endpoints; 802 = offline export + collection. Each returns 404 for the other's routes.\nTWO TOKENS: port 802 takes the raw login token (`loginToken`). Member endpoints on 800 take the module-scoped token (`moduleToken`). The wrong one gives 401 \"The signature key was not found\".\nHTTP STATUS IS NOT TRUSTWORTHY: a wrong password is a 404. The envelope's `statusCode` decides success. An HTML page titled 500.30 means the server app on that port failed to start.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "event": [
+    {
+      "listen": "test",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          "(() => {",
+          "// Runs after every request. An HTML page instead of JSON means the server app",
+          "// itself is broken, not the request.",
+          "const ct = (pm.response.headers.get('Content-Type') || '').toLowerCase();",
+          "if (ct.includes('text/html')) {",
+          "    const title = ((pm.response.text().match(/<title>([^<]*)<\\/title>/i) || [])[1] || '').trim();",
+          "    pm.test('Server returned an HTML page, not the API: ' + title, () => {",
+          "        pm.expect.fail(title.includes('500.30')",
+          "            ? 'The ASP.NET app on this port failed to start (IIS 500.30). Server outage: tell the vendor.'",
+          "            : 'Unexpected HTML response (HTTP ' + pm.response.code + ').');",
+          "    });",
+          "}",
+          "})();"
+        ]
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "host",
+      "value": "upakul.coastbd.net",
+      "type": "string",
+      "description": "Production, the only host. There is no staging."
+    },
+    {
+      "key": "authPort",
+      "value": "800",
+      "type": "string",
+      "description": "Login + member endpoints"
+    },
+    {
+      "key": "dataPort",
+      "value": "802",
+      "type": "string",
+      "description": "Offline export + collection upload"
+    },
+    {
+      "key": "userId",
+      "value": "4899",
+      "type": "string",
+      "description": "4899/4202 = Branch Accountant (lists registers). 7700/6613 = Credit and Development Officer (registers come back null: vendor blocker)."
+    },
+    {
+      "key": "password",
+      "value": "",
+      "type": "string",
+      "description": "Set before running. Do not share an exported collection with it filled in."
+    },
+    {
+      "key": "moduleName",
+      "value": "Micro Finance",
+      "type": "string",
+      "description": "The module the app scopes its token to."
+    },
+    {
+      "key": "allowWrites",
+      "value": "false",
+      "type": "string",
+      "description": "Set to true ONLY to send a real write (member/Create, collection/*). Set it back to false afterwards."
+    },
+    {
+      "key": "compulsoryCollection",
+      "value": "0",
+      "type": "string",
+      "description": "Amount sent by the collection requests"
+    },
+    {
+      "key": "voluntaryCollection",
+      "value": "0",
+      "type": "string",
+      "description": "Amount sent by the collection requests"
+    },
+    {
+      "key": "loanCollection",
+      "value": "{{loanDue}}",
+      "type": "string",
+      "description": "Defaults to the picked loan's due"
+    },
+    {
+      "key": "loginToken",
+      "value": "",
+      "type": "string",
+      "description": "Set by 1.1 Login"
+    },
+    {
+      "key": "authToken",
+      "value": "",
+      "type": "string",
+      "description": "Set by 1.1 Login"
+    },
+    {
+      "key": "moduleToken",
+      "value": "",
+      "type": "string",
+      "description": "Set by 1.2 Module token"
+    },
+    {
+      "key": "moduleId",
+      "value": "",
+      "type": "string",
+      "description": "Set by 1.1 Login"
+    },
+    {
+      "key": "roleId",
+      "value": "",
+      "type": "string",
+      "description": "Set by 1.1 Login"
+    },
+    {
+      "key": "officeId",
+      "value": "",
+      "type": "string",
+      "description": "Set by 1.1 Login"
+    },
+    {
+      "key": "employeeId",
+      "value": "",
+      "type": "string",
+      "description": "Set by 1.1 Login"
+    },
+    {
+      "key": "transactionDate",
+      "value": "",
+      "type": "string",
+      "description": "Set by 1.2 (dd-MMM-yyyy)"
+    },
+    {
+      "key": "collectionDate",
+      "value": "",
+      "type": "string",
+      "description": "Set by 1.2 (MM/dd/yyyy)"
+    },
+    {
+      "key": "registerId",
+      "value": "",
+      "type": "string",
+      "description": "Set by 2.1, or type one in (ids are non-contiguous)"
+    },
+    {
+      "key": "memberId",
+      "value": "",
+      "type": "string",
+      "description": "Set by 2.2"
+    },
+    {
+      "key": "groupId",
+      "value": "",
+      "type": "string",
+      "description": "Set by 2.2"
+    },
+    {
+      "key": "compulsorySummaryId",
+      "value": "",
+      "type": "string",
+      "description": "Set by 2.2"
+    },
+    {
+      "key": "voluntarySummaryId",
+      "value": "",
+      "type": "string",
+      "description": "Set by 2.2"
+    },
+    {
+      "key": "loanSummaryId",
+      "value": "",
+      "type": "string",
+      "description": "Set by 2.2"
+    },
+    {
+      "key": "loanDue",
+      "value": "",
+      "type": "string",
+      "description": "Set by 2.2"
+    },
+    {
+      "key": "divisionId",
+      "value": "",
+      "type": "string",
+      "description": "Set by 3.1"
+    },
+    {
+      "key": "occupationId",
+      "value": "",
+      "type": "string",
+      "description": "Set by 3.1"
+    }
+  ],
+  "item": [
+    {
+      "name": "1. Authentication (port 800)",
+      "item": [
+        {
+          "name": "1.1 Login",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "(() => {",
+                  "if (!pm.variables.get('password')) throw new Error('Set the collection variable \"password\" first.');",
+                  "})();"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "(() => {",
+                  "if ((pm.response.headers.get('Content-Type') || '').toLowerCase().includes('text/html')) return; // reported by the collection-level test",
+                  "// HTTP status is not trustworthy here (a wrong password is a 404):",
+                  "// the envelope's statusCode decides success.",
+                  "const body = pm.response.json();",
+                  "pm.test('envelope statusCode is 200', () => pm.expect(body.statusCode, body.message).to.eql(200));",
+                  "",
+                  "const data = body.data || {};",
+                  "// Renamed by the server on 4 Oct 2026: the login token used to be `token`.",
+                  "const loginToken = data.refreshToken || data.token;",
+                  "pm.test('login token present (refreshToken)', () => pm.expect(loginToken).to.be.a('string').and.not.empty);",
+                  "pm.collectionVariables.set('loginToken', loginToken || '');",
+                  "pm.collectionVariables.set('authToken', data.authToken || '');",
+                  "",
+                  "const p = data.personal || {};",
+                  "pm.collectionVariables.set('officeId', p.office_id ?? '');",
+                  "pm.collectionVariables.set('employeeId', p.employeeId ?? '');",
+                  "console.log('Signed in:', p.emp_name, '|', p.designation, '|', p.office_name);",
+                  "",
+                  "// role_id is a comma list hiding in a string (\"22,31\"): take the first.",
+                  "const wanted = (pm.variables.get('moduleName') || 'Micro Finance').toLowerCase();",
+                  "const mod = (data.modules || []).find(m => (m.module_name || '').toLowerCase() === wanted);",
+                  "pm.test('has the \"' + wanted + '\" module', () =>",
+                  "    pm.expect(mod, 'modules: ' + JSON.stringify((data.modules || []).map(m => m.module_name))).to.exist);",
+                  "if (mod) {",
+                  "    pm.collectionVariables.set('moduleId', mod.module_id);",
+                  "    pm.collectionVariables.set('roleId', String(mod.role_id).split(',')[0].trim());",
+                  "    console.log('Module', mod.module_name, 'id', mod.module_id, 'role', mod.role_id);",
+                  "}",
+                  "})();"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "https://{{host}}:{{authPort}}/api/v1/account/login",
+              "protocol": "https",
+              "host": [
+                "{{host}}"
+              ],
+              "port": "{{authPort}}",
+              "path": [
+                "api",
+                "v1",
+                "account",
+                "login"
+              ]
+            },
+            "description": "Returns refreshToken (the login token, renamed from `token` on 4 Oct 2026), authToken, modules, personal. A wrong password is HTTP 404 with the reason in the body.",
+            "auth": {
+              "type": "noauth"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"userId\": \"{{userId}}\",\n  \"password\": \"{{password}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "1.2 Module token (RefreshTokenWithModuleMenu)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "(() => {",
+                  "if ((pm.response.headers.get('Content-Type') || '').toLowerCase().includes('text/html')) return; // reported by the collection-level test",
+                  "const body = pm.response.json();",
+                  "pm.test('envelope statusCode is 200', () => pm.expect(body.statusCode, body.message).to.eql(200));",
+                  "const data = body.data || {};",
+                  "const moduleToken = data.refreshToken || data.token;",
+                  "pm.test('module-scoped token present', () => pm.expect(moduleToken).to.be.a('string').and.not.empty);",
+                  "pm.collectionVariables.set('moduleToken', moduleToken || '');",
+                  "",
+                  "// The JWT claims say which module and role the token is for.",
+                  "try {",
+                  "    const b64 = moduleToken.split('.')[1].replace(/-/g, '+').replace(/_/g, '/');",
+                  "    const claims = JSON.parse(require('atob')(b64 + '='.repeat((4 - b64.length % 4) % 4)));",
+                  "    pm.test('token is scoped to moduleId ' + pm.collectionVariables.get('moduleId'),",
+                  "        () => pm.expect(String(claims.Moduleid)).to.eql(String(pm.collectionVariables.get('moduleId'))));",
+                  "    console.log('Claims:', JSON.stringify({Moduleid: claims.Moduleid, ModuleRoleid: claims.ModuleRoleid, TransactionDate: claims.TransactionDate}));",
+                  "} catch (e) { console.warn('Could not decode the JWT:', e); }",
+                  "",
+                  "// transactionDate arrives as dd-MMM-yyyy (10-Jun-2026). The member endpoints",
+                  "// use it as-is; collection upload sends MM/dd/yyyy (still unconfirmed).",
+                  "const td = data.transactionDate;",
+                  "if (td) {",
+                  "    pm.collectionVariables.set('transactionDate', td);",
+                  "    const months = {jan:'01',feb:'02',mar:'03',apr:'04',may:'05',jun:'06',jul:'07',aug:'08',sep:'09',oct:'10',nov:'11',dec:'12'};",
+                  "    const [d, mon, y] = td.split('-');",
+                  "    pm.collectionVariables.set('collectionDate', `${months[mon.toLowerCase()]}/${d.padStart(2, '0')}/${y}`);",
+                  "    console.log('System date', td, '-> collectionDate', pm.collectionVariables.get('collectionDate'));",
+                  "}",
+                  "// Per-screen permissions live HERE (not in login): menus[].child[] carry",
+                  "// isView / isAdd / isEdit / isDelete for each web screen.",
+                  "const flat = [];",
+                  "(data.menus || []).forEach(m => (m.child || []).forEach(c => flat.push(",
+                  "    `${m.menuText} > ${c.menuText}: ` + ['isView', 'isAdd', 'isEdit', 'isDelete'].filter(k => c[k]).map(k => k.slice(2)).join('/'))));",
+                  "pm.test('menus with per-screen permissions present', () => pm.expect(flat.length).to.be.above(0));",
+                  "console.log('Permissions (' + flat.length + ' screens):\\n' + flat.join('\\n'));",
+                  "})();"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "https://{{host}}:{{authPort}}/api/v1/account/RefreshTokenWithModuleMenu",
+              "protocol": "https",
+              "host": [
+                "{{host}}"
+              ],
+              "port": "{{authPort}}",
+              "path": [
+                "api",
+                "v1",
+                "account",
+                "RefreshTokenWithModuleMenu"
+              ]
+            },
+            "description": "POST only (GET is 405). roleId must be a STRING. The bearer and the body token are both the login token. Returns the module-scoped JWT as refreshToken, plus transactionDate (dd-MMM-yyyy).",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{loginToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"moduleId\": {{moduleId}},\n  \"roleId\": \"{{roleId}}\",\n  \"token\": \"{{loginToken}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "2. Offline data (port 802, login token)",
+      "item": [
+        {
+          "name": "2.1 Export: register list",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "(() => {",
+                  "if ((pm.response.headers.get('Content-Type') || '').toLowerCase().includes('text/html')) return; // reported by the collection-level test",
+                  "const body = pm.response.json();",
+                  "pm.test('envelope statusCode is 200', () => pm.expect(body.statusCode, body.message).to.eql(200));",
+                  "const regs = (body.data || {}).registers;",
+                  "// null (not []) is what a Credit and Development Officer gets today:",
+                  "// a vendor blocker, not an empty branch.",
+                  "pm.test('registers listed (null = the CDO blocker)', () =>",
+                  "    pm.expect(regs, 'registers is null').to.be.an('array').that.is.not.empty);",
+                  "if (Array.isArray(regs) && regs.length) {",
+                  "    console.log('Registers:', regs.map(r => `${r.registerId}=${r.registerName}`).join(', '));",
+                  "    // Ids are non-contiguous (1,2,3,4,7) and names do not encode them.",
+                  "    if (!pm.variables.get('registerId')) pm.collectionVariables.set('registerId', regs[0].registerId);",
+                  "}",
+                  "})();"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "https://{{host}}:{{dataPort}}/api/v1/BulkProcess/Export",
+              "protocol": "https",
+              "host": [
+                "{{host}}"
+              ],
+              "port": "{{dataPort}}",
+              "path": [
+                "api",
+                "v1",
+                "BulkProcess",
+                "Export"
+              ]
+            },
+            "description": "Without registerId: returns only registers[]. A Credit and Development Officer currently gets null (vendor blocker).",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{loginToken}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "2.2 Export: full register",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "(() => {",
+                  "if ((pm.response.headers.get('Content-Type') || '').toLowerCase().includes('text/html')) return; // reported by the collection-level test",
+                  "const body = pm.response.json();",
+                  "pm.test('envelope statusCode is 200', () => pm.expect(body.statusCode, body.message).to.eql(200));",
+                  "const d = body.data || {};",
+                  "['components', 'purposes', 'groups', 'members'].forEach(k =>",
+                  "    pm.test(k + ' is an array', () => pm.expect(d[k]).to.be.an('array')));",
+                  "",
+                  "const members = d.members || [];",
+                  "// An unknown registerId answers 200 with empty arrays, which looks exactly",
+                  "// like an empty branch. Treat empty as suspicious.",
+                  "pm.test('register has members', () => pm.expect(members.length, 'empty: wrong registerId?').to.be.above(0));",
+                  "console.log(`register ${pm.collectionVariables.get('registerId')}: ${(d.groups || []).length} groups, ${members.length} members, transactionDate ${d.transactionDate}`);",
+                  "",
+                  "const withTerm = members.filter(m => (m.termSavings || []).length);",
+                  "console.log('members with termSavings (DPS/FDR):', withTerm.length);",
+                  "if (withTerm.length) console.log('FIRST REAL termSavings ITEM (send to the dev team):', JSON.stringify(withTerm[0].termSavings[0]));",
+                  "",
+                  "// Pick a member with a positive loan due to drive the collection requests.",
+                  "// Note: generalSaving amounts are BALANCES, not dues.",
+                  "const pick = members.find(m => (m.loans || []).some(l => Number(l.due) > 0) && m.generalSaving);",
+                  "pm.test('found a member with a loan due', () => pm.expect(pick).to.exist);",
+                  "if (pick) {",
+                  "    const loan = pick.loans.find(l => Number(l.due) > 0);",
+                  "    const s = pick.generalSaving;",
+                  "    const set = (k, v) => pm.collectionVariables.set(k, v ?? '');",
+                  "    set('memberId', pick.memberId); set('groupId', pick.groupId);",
+                  "    set('compulsorySummaryId', s.compulsorySummaryId); set('voluntarySummaryId', s.voluntarySummaryId);",
+                  "    set('loanSummaryId', loan.summaryId); set('loanDue', loan.due);",
+                  "    console.log(`Picked ${pick.memberCode} ${pick.memberName} (member ${pick.memberId}, group ${pick.groupId}) | ` +",
+                  "        `compulsory bal ${s.compulsoryAmount}, voluntary bal ${s.voluntaryAmount} | ` +",
+                  "        `loan ${loan.summaryId} due ${loan.due}, target ${loan.target}, realizable ${loan.realizableAmount}`);",
+                  "}",
+                  "})();"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "https://{{host}}:{{dataPort}}/api/v1/BulkProcess/Export?registerId={{registerId}}",
+              "protocol": "https",
+              "host": [
+                "{{host}}"
+              ],
+              "port": "{{dataPort}}",
+              "path": [
+                "api",
+                "v1",
+                "BulkProcess",
+                "Export"
+              ],
+              "query": [
+                {
+                  "key": "registerId",
+                  "value": "{{registerId}}"
+                }
+              ]
+            },
+            "description": "About 664 KB. Picks a member with a loan due for the collection requests, and logs the first real termSavings item if any member has one.",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{loginToken}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "3. Member entry (port 800, module token)",
+      "item": [
+        {
+          "name": "3.1 Dropdown data",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "(() => {",
+                  "if ((pm.response.headers.get('Content-Type') || '').toLowerCase().includes('text/html')) return; // reported by the collection-level test",
+                  "let body;",
+                  "try { body = pm.response.json(); } catch (e) { body = null; }",
+                  "pm.test('JSON response', () => pm.expect(body).to.not.be.null);",
+                  "if (body && 'statusCode' in body) {",
+                  "    pm.test('envelope statusCode is 200', () => pm.expect(body.statusCode, body.message).to.eql(200));",
+                  "} else if (body && (body.errors || body.title)) {",
+                  "    // Member endpoints can answer with ASP.NET problem+json instead of the envelope.",
+                  "    pm.test('validation errors (problem+json)', () => pm.expect.fail(JSON.stringify(body.errors || body.title)));",
+                  "}",
+                  "",
+                  "const data = (body && body.data) || {};",
+                  "console.log('dropdown categories:', Object.keys(data).join(', '));",
+                  "const first = list => (Array.isArray(list) && list.length) ? list[0] : null;",
+                  "const div = first(data.division || data.divisions);",
+                  "if (div) pm.collectionVariables.set('divisionId', div.id ?? div.value ?? div.divisionId);",
+                  "const occ = first(data.occupation || data.occupations);",
+                  "if (occ) pm.collectionVariables.set('occupationId', occ.id ?? occ.value ?? occ.occupationId);",
+                  "})();"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "https://{{host}}:{{authPort}}/api/v1/member/getAllDropDownData",
+              "protocol": "https",
+              "host": [
+                "{{host}}"
+              ],
+              "port": "{{authPort}}",
+              "path": [
+                "api",
+                "v1",
+                "member",
+                "getAllDropDownData"
+              ]
+            },
+            "description": "Lookup tables for the member form. The raw login token gets 401 here.",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{moduleToken}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "3.2 Geo children",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "(() => {",
+                  "if ((pm.response.headers.get('Content-Type') || '').toLowerCase().includes('text/html')) return; // reported by the collection-level test",
+                  "let body;",
+                  "try { body = pm.response.json(); } catch (e) { body = null; }",
+                  "pm.test('JSON response', () => pm.expect(body).to.not.be.null);",
+                  "if (body && 'statusCode' in body) {",
+                  "    pm.test('envelope statusCode is 200', () => pm.expect(body.statusCode, body.message).to.eql(200));",
+                  "} else if (body && (body.errors || body.title)) {",
+                  "    // Member endpoints can answer with ASP.NET problem+json instead of the envelope.",
+                  "    pm.test('validation errors (problem+json)', () => pm.expect.fail(JSON.stringify(body.errors || body.title)));",
+                  "}",
+                  "})();"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "https://{{host}}:{{authPort}}/api/v1/mfGlobalDropdown/getGeoLocationByParentId?parentId={{divisionId}}",
+              "protocol": "https",
+              "host": [
+                "{{host}}"
+              ],
+              "port": "{{authPort}}",
+              "path": [
+                "api",
+                "v1",
+                "mfGlobalDropdown",
+                "getGeoLocationByParentId"
+              ],
+              "query": [
+                {
+                  "key": "parentId",
+                  "value": "{{divisionId}}"
+                }
+              ]
+            },
+            "description": "One level down the location tree.",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{moduleToken}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "3.3 Member checker (duplicate check, no write)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "(() => {",
+                  "if ((pm.response.headers.get('Content-Type') || '').toLowerCase().includes('text/html')) return; // reported by the collection-level test",
+                  "let body;",
+                  "try { body = pm.response.json(); } catch (e) { body = null; }",
+                  "pm.test('JSON response', () => pm.expect(body).to.not.be.null);",
+                  "if (body && 'statusCode' in body) {",
+                  "    pm.test('envelope statusCode is 200', () => pm.expect(body.statusCode, body.message).to.eql(200));",
+                  "} else if (body && (body.errors || body.title)) {",
+                  "    // Member endpoints can answer with ASP.NET problem+json instead of the envelope.",
+                  "    pm.test('validation errors (problem+json)', () => pm.expect.fail(JSON.stringify(body.errors || body.title)));",
+                  "}",
+                  "})();"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "https://{{host}}:{{authPort}}/api/v1/member/checker",
+              "protocol": "https",
+              "host": [
+                "{{host}}"
+              ],
+              "port": "{{authPort}}",
+              "path": [
+                "api",
+                "v1",
+                "member",
+                "checker"
+              ]
+            },
+            "description": "multipart/form-data with PascalCase names (sent as JSON, every field is refused as required). Success means no duplicate. Dates dd-MMM-yyyy; Gender M/F/O; MaritalStatus M/S/W/D/O; booleans as the text true/false.",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{moduleToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "GroupId",
+                  "value": "{{groupId}}",
+                  "type": "text",
+                  "disabled": false
+                },
+                {
+                  "key": "TransactionDate",
+                  "value": "{{transactionDate}}",
+                  "type": "text",
+                  "disabled": false
+                },
+                {
+                  "key": "AdmissionDate",
+                  "value": "{{transactionDate}}",
+                  "type": "text",
+                  "disabled": false
+                },
+                {
+                  "key": "AuthorizedEmployeeId",
+                  "value": "{{employeeId}}",
+                  "type": "text",
+                  "disabled": false
+                },
+                {
+                  "key": "MemberName",
+                  "value": "Postman Test Member",
+                  "type": "text",
+                  "disabled": false
+                },
+                {
+                  "key": "FatherName",
+                  "value": "Test Father",
+                  "type": "text",
+                  "disabled": false
+                },
+                {
+                  "key": "MotherName",
+                  "value": "Test Mother",
+                  "type": "text",
+                  "disabled": false
+                },
+                {
+                  "key": "SpouseName",
+                  "value": "",
+                  "type": "text",
+                  "disabled": true
+                },
+                {
+                  "key": "MaritalStatus",
+                  "value": "M",
+                  "type": "text",
+                  "disabled": false
+                },
+                {
+                  "key": "Gender",
+                  "value": "F",
+                  "type": "text",
+                  "disabled": false
+                },
+                {
+                  "key": "DateOfBirth",
+                  "value": "01-Jan-1990",
+                  "type": "text",
+                  "disabled": false
+                },
+                {
+                  "key": "NationalId",
+                  "value": "1990123456789",
+                  "type": "text",
+                  "disabled": false
+                },
+                {
+                  "key": "ContactNoOwn",
+                  "value": "01700000000",
+                  "type": "text",
+                  "disabled": false
+                },
+                {
+                  "key": "OccupationId",
+                  "value": "{{occupationId}}",
+                  "type": "text",
+                  "disabled": false
+                },
+                {
+                  "key": "PresentAddress",
+                  "value": "Test address",
+                  "type": "text",
+                  "disabled": false
+                },
+                {
+                  "key": "PermanentAddress",
+                  "value": "Test address",
+                  "type": "text",
+                  "disabled": false
+                },
+                {
+                  "key": "IsRenter",
+                  "value": "false",
+                  "type": "text",
+                  "disabled": false
+                },
+                {
+                  "key": "BirthCertificateVerified",
+                  "value": "false",
+                  "type": "text",
+                  "disabled": false
+                },
+                {
+                  "key": "PresentDivisionId",
+                  "value": "{{divisionId}}",
+                  "type": "text",
+                  "disabled": true
+                },
+                {
+                  "key": "MemberImgUrl",
+                  "type": "file",
+                  "src": [],
+                  "disabled": true,
+                  "description": "Optional image file."
+                },
+                {
+                  "key": "SignatureImgUrl",
+                  "type": "file",
+                  "src": [],
+                  "disabled": true,
+                  "description": "Optional image file."
+                },
+                {
+                  "key": "NidFrontImgUrl",
+                  "type": "file",
+                  "src": [],
+                  "disabled": true,
+                  "description": "Optional image file."
+                },
+                {
+                  "key": "NidBackImgUrl",
+                  "type": "file",
+                  "src": [],
+                  "disabled": true,
+                  "description": "Optional image file."
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "3.4 Member create (WRITES A REAL MEMBER)",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "(() => {",
+                  "// GUARD: this request WRITES REAL RECORDS on COAST's production server.",
+                  "// There is no test server. It only runs when the collection variable",
+                  "// allowWrites is set to the text  true .",
+                  "if (pm.variables.get('allowWrites') !== 'true') {",
+                  "    console.warn('SKIPPED ' + pm.info.requestName + ': allowWrites is not \"true\". Nothing was sent.');",
+                  "    pm.execution.skipRequest();",
+                  "}",
+                  "})();"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "(() => {",
+                  "if ((pm.response.headers.get('Content-Type') || '').toLowerCase().includes('text/html')) return; // reported by the collection-level test",
+                  "let body;",
+                  "try { body = pm.response.json(); } catch (e) { body = null; }",
+                  "pm.test('JSON response', () => pm.expect(body).to.not.be.null);",
+                  "if (body && 'statusCode' in body) {",
+                  "    pm.test('envelope statusCode is 200', () => pm.expect(body.statusCode, body.message).to.eql(200));",
+                  "} else if (body && (body.errors || body.title)) {",
+                  "    // Member endpoints can answer with ASP.NET problem+json instead of the envelope.",
+                  "    pm.test('validation errors (problem+json)', () => pm.expect.fail(JSON.stringify(body.errors || body.title)));",
+                  "}",
+                  "})();"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "https://{{host}}:{{authPort}}/api/v1/member/Create",
+              "protocol": "https",
+              "host": [
+                "{{host}}"
+              ],
+              "port": "{{authPort}}",
+              "path": [
+                "api",
+                "v1",
+                "member",
+                "Create"
+              ]
+            },
+            "description": "Same body as the checker; run the checker first. Skipped unless allowWrites = true.",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{moduleToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "GroupId",
+                  "value": "{{groupId}}",
+                  "type": "text",
+                  "disabled": false
+                },
+                {
+                  "key": "TransactionDate",
+                  "value": "{{transactionDate}}",
+                  "type": "text",
+                  "disabled": false
+                },
+                {
+                  "key": "AdmissionDate",
+                  "value": "{{transactionDate}}",
+                  "type": "text",
+                  "disabled": false
+                },
+                {
+                  "key": "AuthorizedEmployeeId",
+                  "value": "{{employeeId}}",
+                  "type": "text",
+                  "disabled": false
+                },
+                {
+                  "key": "MemberName",
+                  "value": "Postman Test Member",
+                  "type": "text",
+                  "disabled": false
+                },
+                {
+                  "key": "FatherName",
+                  "value": "Test Father",
+                  "type": "text",
+                  "disabled": false
+                },
+                {
+                  "key": "MotherName",
+                  "value": "Test Mother",
+                  "type": "text",
+                  "disabled": false
+                },
+                {
+                  "key": "SpouseName",
+                  "value": "",
+                  "type": "text",
+                  "disabled": true
+                },
+                {
+                  "key": "MaritalStatus",
+                  "value": "M",
+                  "type": "text",
+                  "disabled": false
+                },
+                {
+                  "key": "Gender",
+                  "value": "F",
+                  "type": "text",
+                  "disabled": false
+                },
+                {
+                  "key": "DateOfBirth",
+                  "value": "01-Jan-1990",
+                  "type": "text",
+                  "disabled": false
+                },
+                {
+                  "key": "NationalId",
+                  "value": "1990123456789",
+                  "type": "text",
+                  "disabled": false
+                },
+                {
+                  "key": "ContactNoOwn",
+                  "value": "01700000000",
+                  "type": "text",
+                  "disabled": false
+                },
+                {
+                  "key": "OccupationId",
+                  "value": "{{occupationId}}",
+                  "type": "text",
+                  "disabled": false
+                },
+                {
+                  "key": "PresentAddress",
+                  "value": "Test address",
+                  "type": "text",
+                  "disabled": false
+                },
+                {
+                  "key": "PermanentAddress",
+                  "value": "Test address",
+                  "type": "text",
+                  "disabled": false
+                },
+                {
+                  "key": "IsRenter",
+                  "value": "false",
+                  "type": "text",
+                  "disabled": false
+                },
+                {
+                  "key": "BirthCertificateVerified",
+                  "value": "false",
+                  "type": "text",
+                  "disabled": false
+                },
+                {
+                  "key": "PresentDivisionId",
+                  "value": "{{divisionId}}",
+                  "type": "text",
+                  "disabled": true
+                },
+                {
+                  "key": "MemberImgUrl",
+                  "type": "file",
+                  "src": [],
+                  "disabled": true,
+                  "description": "Optional image file."
+                },
+                {
+                  "key": "SignatureImgUrl",
+                  "type": "file",
+                  "src": [],
+                  "disabled": true,
+                  "description": "Optional image file."
+                },
+                {
+                  "key": "NidFrontImgUrl",
+                  "type": "file",
+                  "src": [],
+                  "disabled": true,
+                  "description": "Optional image file."
+                },
+                {
+                  "key": "NidBackImgUrl",
+                  "type": "file",
+                  "src": [],
+                  "disabled": true,
+                  "description": "Optional image file."
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "4. Collection upload (port 802, login token): WRITES",
+      "item": [
+        {
+          "name": "4.1 Collection single (WRITES REAL CASH)",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "(() => {",
+                  "// GUARD: this request WRITES REAL RECORDS on COAST's production server.",
+                  "// There is no test server. It only runs when the collection variable",
+                  "// allowWrites is set to the text  true .",
+                  "if (pm.variables.get('allowWrites') !== 'true') {",
+                  "    console.warn('SKIPPED ' + pm.info.requestName + ': allowWrites is not \"true\". Nothing was sent.');",
+                  "    pm.execution.skipRequest();",
+                  "}",
+                  "})();"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "(() => {",
+                  "if ((pm.response.headers.get('Content-Type') || '').toLowerCase().includes('text/html')) return; // reported by the collection-level test",
+                  "// The response is PER MEMBER: [{memberId, Message, statuscode}]. That is three",
+                  "// casing conventions in one object, and `statuscode` is NOT the envelope's statusCode.",
+                  "let body;",
+                  "try { body = pm.response.json(); } catch (e) { body = null; }",
+                  "pm.test('JSON response', () => pm.expect(body).to.not.be.null);",
+                  "const items = Array.isArray(body) ? body",
+                  "    : (body && Array.isArray(body.data)) ? body.data",
+                  "    : body ? [body.data || body] : [];",
+                  "items.forEach(it => {",
+                  "    const code = it.statuscode ?? it.statusCode ?? it.StatusCode;",
+                  "    pm.test(`member ${it.memberId ?? it.MemberId}: statuscode ${code}: ${it.Message ?? it.message}`,",
+                  "        () => pm.expect(Number(code)).to.eql(200));",
+                  "});",
+                  "console.log('REAL COLLECTION RESPONSE (send to the dev team):', pm.response.text());",
+                  "})();"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "https://{{host}}:{{dataPort}}/api/v1/collection/single",
+              "protocol": "https",
+              "host": [
+                "{{host}}"
+              ],
+              "port": "{{dataPort}}",
+              "path": [
+                "api",
+                "v1",
+                "collection",
+                "single"
+              ]
+            },
+            "description": "Never successfully called. Field names come from the vendor spec. transactionDate MM/dd/yyyy and int-vs-decimal amounts are unconfirmed. A rebate goes in loanRebateAmount with loanCollectionAmount 0. Skipped unless allowWrites = true.",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{loginToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"officeId\": {{officeId}},\n  \"groupId\": {{groupId}},\n  \"memberId\": {{memberId}},\n  \"transactionDate\": \"{{collectionDate}}\",\n  \"collectionType\": \"R\",\n  \"sourceBy\": \"M\",\n  \"compulsorySavingSummaryId\": {{compulsorySummaryId}},\n  \"compulsorySavingCollectionAmount\": {{compulsoryCollection}},\n  \"compulsorySavingRefund\": 0,\n  \"volunteerSavingSummaryId\": {{voluntarySummaryId}},\n  \"volunteerSavingCollectionAmount\": {{voluntaryCollection}},\n  \"volunteerSavingRefund\": 0,\n  \"loan\": [\n    { \"loanSummaryId\": {{loanSummaryId}}, \"loanCollectionAmount\": {{loanCollection}}, \"loanRebateAmount\": 0 }\n  ],\n  \"dps\": [],\n  \"fdr\": []\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "4.2 Collection bulk (WRITES REAL CASH)",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "(() => {",
+                  "// GUARD: this request WRITES REAL RECORDS on COAST's production server.",
+                  "// There is no test server. It only runs when the collection variable",
+                  "// allowWrites is set to the text  true .",
+                  "if (pm.variables.get('allowWrites') !== 'true') {",
+                  "    console.warn('SKIPPED ' + pm.info.requestName + ': allowWrites is not \"true\". Nothing was sent.');",
+                  "    pm.execution.skipRequest();",
+                  "}",
+                  "})();"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "(() => {",
+                  "if ((pm.response.headers.get('Content-Type') || '').toLowerCase().includes('text/html')) return; // reported by the collection-level test",
+                  "// The response is PER MEMBER: [{memberId, Message, statuscode}]. That is three",
+                  "// casing conventions in one object, and `statuscode` is NOT the envelope's statusCode.",
+                  "let body;",
+                  "try { body = pm.response.json(); } catch (e) { body = null; }",
+                  "pm.test('JSON response', () => pm.expect(body).to.not.be.null);",
+                  "const items = Array.isArray(body) ? body",
+                  "    : (body && Array.isArray(body.data)) ? body.data",
+                  "    : body ? [body.data || body] : [];",
+                  "items.forEach(it => {",
+                  "    const code = it.statuscode ?? it.statusCode ?? it.StatusCode;",
+                  "    pm.test(`member ${it.memberId ?? it.MemberId}: statuscode ${code}: ${it.Message ?? it.message}`,",
+                  "        () => pm.expect(Number(code)).to.eql(200));",
+                  "});",
+                  "console.log('REAL COLLECTION RESPONSE (send to the dev team):', pm.response.text());",
+                  "})();"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "https://{{host}}:{{dataPort}}/api/v1/collection/bulk",
+              "protocol": "https",
+              "host": [
+                "{{host}}"
+              ],
+              "port": "{{dataPort}}",
+              "path": [
+                "api",
+                "v1",
+                "collection",
+                "bulk"
+              ]
+            },
+            "description": "The body is an ARRAY of the single shape. The response is per member: [{memberId, Message, statuscode}]. Skipped unless allowWrites = true.",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{loginToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "[\n  {\n    \"officeId\": {{officeId}},\n    \"groupId\": {{groupId}},\n    \"memberId\": {{memberId}},\n    \"transactionDate\": \"{{collectionDate}}\",\n    \"collectionType\": \"Regular\",\n    \"sourceBy\": \"M\",\n    \"compulsorySavingSummaryId\": {{compulsorySummaryId}},\n    \"compulsorySavingCollectionAmount\": {{compulsoryCollection}},\n    \"compulsorySavingRefund\": 0,\n    \"volunteerSavingSummaryId\": {{voluntarySummaryId}},\n    \"volunteerSavingCollectionAmount\": {{voluntaryCollection}},\n    \"volunteerSavingRefund\": 0,\n    \"loan\": [\n      { \"loanSummaryId\": {{loanSummaryId}}, \"loanCollectionAmount\": {{loanCollection}}, \"loanRebateAmount\": 0 }\n    ],\n    \"dps\": [],\n    \"fdr\": []\n  }\n]",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

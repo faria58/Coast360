@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "346105907218",
+    "project_id": "coasterp-a3110",
+    "storage_bucket": "coasterp-a3110.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:346105907218:android:b6974e0878b5c875e6f0cb",
+        "android_client_info": {
+          "package_name": "net.coastbd.coast_mfi"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCcz4bSKi_yVpGlL78dvo-tiggPHwpxK1M"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

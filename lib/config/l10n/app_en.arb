@@ -1,0 +1,584 @@
+{
+  "@@locale": "en",
+  "appName": "COAST MFI",
+  "actionSave": "Save",
+  "actionCancel": "Cancel",
+  "actionRetry": "Retry",
+  "actionNext": "Next",
+  "actionBack": "Back",
+  "actionSubmit": "Submit",
+  "actionSearch": "Search",
+  "actionSyncNow": "Sync now",
+  "actionLogout": "Log out",
+  "loginTitle": "Sign in",
+  "loginSubtitle": "Field officer collection",
+  "loginUserId": "User ID",
+  "loginPassword": "Password",
+  "loginSubmit": "Sign in",
+  "loginErrorUserIdRequired": "Enter your user ID",
+  "loginErrorPasswordRequired": "Enter your password",
+  "dashboardTitle": "Dashboard",
+  "dashboardCollection": "Collection",
+  "dashboardMemberEntry": "Member entry",
+  "dashboardLoanProposal": "Loan proposal",
+  "dashboardProfile": "Profile",
+  "workingDate": "Working date",
+  "workingDateChange": "Change date",
+  "workingDateConfirm": "Collections will be recorded against this date.",
+  "syncStatusSynced": "Synced",
+  "syncStatusOffline": "Offline",
+  "syncStatusPending": "{count, plural, =1{1 pending} other{{count} pending}}",
+  "@syncStatusPending": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "syncTitle": "Sync",
+  "syncPullHeading": "Downloaded data",
+  "syncPushHeading": "Waiting to upload",
+  "syncNeverSynced": "Never synced",
+  "syncLastSynced": "Last synced {date}",
+  "@syncLastSynced": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "syncQueueEmpty": "Nothing waiting to upload.",
+  "syncFailedEntries": "{count, plural, =1{1 entry failed} other{{count} entries failed}}",
+  "@syncFailedEntries": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "collectionTitle": "Collection",
+  "collectionRegisters": "Registers",
+  "collectionGroups": "Groups",
+  "collectionProgress": "{done} of {total} collected",
+  "@collectionProgress": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "collectionMemberStatePending": "Pending",
+  "collectionMemberStateQueued": "Queued",
+  "collectionMemberStateCollected": "Collected",
+  "collectionCompulsorySaving": "Compulsory saving",
+  "collectionVoluntarySaving": "Voluntary saving",
+  "collectionLoan": "Loan",
+  "collectionDps": "DPS",
+  "collectionFdr": "FDR",
+  "collectionDue": "Due",
+  "collectionRebate": "Rebate",
+  "collectionRefund": "Refund",
+  "collectionAmount": "Amount",
+  "collectionBalance": "Balance",
+  "collectionCashIn": "Cash in",
+  "collectionCashOut": "Cash out",
+  "collectionLoanTarget": "Target",
+  "collectionDpsTarget": "DPS target",
+  "collectionRefundTooLarge": "Total refund cannot exceed {cap}.",
+  "@collectionRefundTooLarge": {
+    "placeholders": {
+      "cap": {
+        "type": "String"
+      }
+    }
+  },
+  "collectionRefundOverBalance": "Refund cannot exceed the balance.",
+  "collectionCollect": "Coll.",
+  "collectionRebateAmount": "Rebate amt",
+  "collectionTapToCollect": "Tap to collect",
+  "collectionTotal": "Total",
+  "collectionFillFull": "Full",
+  "collectionFillHalf": "Half",
+  "collectionSaved": "Saved and queued for upload.",
+  "searchMembersHint": "Search by name, code or phone",
+  "searchNoResults": "No members match that search.",
+  "emptyAwaitingApi": "Not available yet",
+  "emptyAwaitingApiDetail": "This feature is waiting on the backend API.",
+  "errorGeneric": "Something went wrong.",
+  "errorNoConnection": "No connection. Your work is saved on this device.",
+  "errorSessionExpired": "Your session expired. Please sign in again.",
+  "loginTagline": "Field collection, wherever you are",
+  "loginOfflineNotice": "You need a connection to sign in. Once signed in, the app works offline.",
+  "languageLabel": "Language",
+  "menu": "Menu",
+  "refresh": "Refresh",
+  "dashboardGreeting": "Hello, {name}",
+  "@dashboardGreeting": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "dashboardWelcome": "Welcome",
+  "dashboardCollectedToday": "Collected today",
+  "dashboardMembersCollected": "{count, plural, =1{1 member} other{{count} members}}",
+  "@dashboardMembersCollected": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "dashboardEverythingUploaded": "Everything uploaded",
+  "dashboardWaitingToUpload": "{count} waiting to upload",
+  "@dashboardWaitingToUpload": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "dashboardNoMemberData": "No member data on this device. Sync before going out to collect.",
+  "dashboardQuickActions": "Quick actions",
+  "dashboardSyncCtaNone": "Nothing is on this device yet. Sync to load your registers and members.",
+  "dashboardSyncCtaDownloadRegister": "Your register list is ready. Download a register to start collecting.",
+  "dashboardUploadAlertTitle": "{count, plural, =1{1 item waiting to upload} other{{count} items waiting to upload}}",
+  "@dashboardUploadAlertTitle": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "dashboardUploadNow": "Upload now",
+  "syncMembersSyncedNote": "{count, plural, =1{1 member is on this device} other{{count} members are on this device}}. Collect from the Collection screen.",
+  "@syncMembersSyncedNote": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "syncUploadNow": "Upload now",
+  "syncSwitchBlockedTitle": "Upload first",
+  "syncSwitchBlockedBody": "{name} has {count, plural, =1{1 collection or member} other{{count} collections or members}} waiting to upload. Upload it before downloading a register.",
+  "@syncSwitchBlockedBody": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "syncBlockedUploadFirstBody": "{count, plural, =1{1 collection or member is waiting to upload} other{{count} collections or members are waiting to upload}}. Upload it before syncing.",
+  "@syncBlockedUploadFirstBody": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "syncApproveMembers": "Approve members",
+  "syncApprovingMembers": "Approving members…",
+  "syncMembersApproved": "{count, plural, =1{1 member approved and synced} other{{count} members approved and synced}}",
+  "@syncMembersApproved": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "syncDownloadOneRegister": "Download this register only",
+  "syncDownloading": "Downloading…",
+  "syncCameBackEmpty": "Came back empty — nothing was changed",
+  "syncNeedsConnection": "Syncing needs a connection. Everything already downloaded still works offline.",
+  "syncWorkSavedOffline": "Your work is saved on this device and will upload when a connection returns.",
+  "syncRefreshAfterUpload": "Uploaded. Balances on the server have changed — refresh a register before collecting from it again.",
+  "syncNothingWaiting": "Nothing waiting. Everything recorded on this device has reached the server.",
+  "syncNoUploadEndpoint": "The server does not accept collection uploads yet. Your work is saved on this device and will upload automatically once the endpoint is available.",
+  "syncAwaitingEndpoint": "{count, plural, =1{1 member entry or proposal is} other{{count} member entries or proposals are}} saved on this device. The server has no endpoint to receive them yet.",
+  "@syncAwaitingEndpoint": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "syncRegistersUpdated": "{name} updated · {members} members",
+  "@syncRegistersUpdated": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "members": {
+        "type": "int"
+      }
+    }
+  },
+  "syncAllUpdated": "{registers} registers updated · {members} members ready to collect",
+  "@syncAllUpdated": {
+    "placeholders": {
+      "registers": {
+        "type": "int"
+      },
+      "members": {
+        "type": "int"
+      }
+    }
+  },
+  "syncSomeFailed": "{done} of {total} downloaded · {failed} failed",
+  "@syncSomeFailed": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      },
+      "failed": {
+        "type": "int"
+      }
+    }
+  },
+  "outboxWaitingGroup": "Waiting to upload",
+  "outboxFailedGroup": "Failed",
+  "outboxUploadedGroup": "Uploaded",
+  "outboxSectionCollections": "Collections",
+  "outboxSectionMembers": "Members",
+  "outboxUngrouped": "No group",
+  "outboxSending": "Sending…",
+  "outboxEntries": "{count, plural, =1{1 entry} other{{count} entries}}",
+  "@outboxEntries": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "outboxAttempts": "{count, plural, =1{1 attempt} other{{count} attempts}}",
+  "@outboxAttempts": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "outboxTypeCollection": "Collection",
+  "outboxTypeMemberEntry": "New member",
+  "outboxTypeLoanProposal": "Loan proposal",
+  "outboxWhatWillBeSent": "What will be sent",
+  "outboxDetails": "Details",
+  "outboxSentToServerAs": "Sent to server as",
+  "outboxRecorded": "Recorded",
+  "outboxLastError": "Last error",
+  "outboxNoAmount": "This entry has no cash amount — it registers information rather than a payment.",
+  "outboxWaitingDetail": "Saved on this device. It will be sent on the next sync.",
+  "outboxSendingDetail": "Currently being sent to the server.",
+  "outboxUploadedDetail": "The server has accepted this entry.",
+  "outboxFailedDetail": "The server rejected this entry. It stays on the device.",
+  "staleNeverDownloaded": "This register has never been downloaded. Nothing here is reliable.",
+  "staleOld": "Downloaded {age}. Balances have probably changed — refresh before collecting.",
+  "@staleOld": {
+    "placeholders": {
+      "age": {
+        "type": "String"
+      }
+    }
+  },
+  "staleAgeing": "Downloaded {age}. A payment made at the branch since then would not show here.",
+  "@staleAgeing": {
+    "placeholders": {
+      "age": {
+        "type": "String"
+      }
+    }
+  },
+  "ageJustNow": "just now",
+  "ageMinutes": "{count, plural, =1{1 minute ago} other{{count} minutes ago}}",
+  "@ageMinutes": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "ageHours": "{count, plural, =1{1 hour ago} other{{count} hours ago}}",
+  "@ageHours": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "ageDays": "{count, plural, =1{1 day ago} other{{count} days ago}}",
+  "@ageDays": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "collectionNoLoan": "No active loan for this member.",
+  "collectionOverpaid": "Overpaid by {amount} — nothing to collect.",
+  "@collectionOverpaid": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "collectionSyncFirst": "Download your registers before going out to collect.",
+  "collectionNoGroups": "This register has no groups on the device. Sync it, and if it stays empty check the register id with your branch.",
+  "memberLabel": "Member",
+  "formMemberName": "Member name",
+  "formFatherName": "Father's name",
+  "formMotherName": "Mother's name",
+  "formSpouseName": "Spouse's name",
+  "formDateOfBirth": "Date of birth",
+  "formAdmissionDate": "Admission date",
+  "formMaritalStatus": "Marital status",
+  "formMarried": "Married",
+  "formUnmarried": "Unmarried",
+  "formWidowed": "Widowed",
+  "formDivorced": "Divorced",
+  "formPresentAddress": "Present address",
+  "formPermanentAddress": "Permanent address",
+  "formSameAddress": "Permanent address is the same",
+  "formOccupation": "Occupation",
+  "formEducation": "Education",
+  "formMonthlyIncome": "Monthly income",
+  "formNid": "NID number",
+  "formBirthCertificate": "Birth certificate no",
+  "formContactNumber": "Contact number",
+  "formNotes": "Notes",
+  "formOptional": "Optional",
+  "formSelectGroupForMember": "Select the group this member joins",
+  "formEnterDateOfBirth": "Enter the date of birth",
+  "formNidLength": "An NID is 17 digits",
+  "formSmartCardLength": "A SMART card number is 10 digits",
+  "formBirthCertificateLength": "A birth certificate number is 17 digits",
+  "formContactRequired": "Enter a contact number",
+  "formContactFormat": "Enter an 11-digit number",
+  "formContactStart01": "Number must start with 01",
+  "formMobileLength": "Enter an 11-digit mobile number",
+  "formEnterField": "Enter {label}",
+  "@formEnterField": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      }
+    }
+  },
+  "formSelect": "Select",
+  "memberStepMember": "Member",
+  "memberStepContact": "Contact and ID",
+  "memberStepAddress": "Address",
+  "memberStepImages": "Photos",
+  "memberStepOther": "Other details",
+  "memberStepNeedsAttention": "There is something to fix on this step",
+  "@stepProgress": {
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "memberSyncFirst": "Sync your registers first — a new member has to be attached to a group.",
+  "memberSavedLocally": "Member saved on this device. It will upload once the server provides an endpoint.",
+  "memberCreatedSuccess": "Member \"{name}\" created on the server.",
+  "@memberCreatedSuccess": {
+    "description": "Shown after the server confirms a new member was created.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "proposalSavedLocally": "Proposal saved on this device. It will upload once the server provides an endpoint.",
+  "proposalNoEndpoint": "Proposals are saved on this device. The server has no submission endpoint yet.",
+  "proposalSyncFirst": "Sync your registers first — the proposal form needs the member, component and purpose lists.",
+  "proposalLoanComponent": "Loan component",
+  "proposalPurpose": "Purpose",
+  "proposalAmount": "Proposed amount",
+  "proposalSelectComponentFirst": "Select a component to see the allowed range",
+  "proposalAmountRange": "Between {min} and {max}",
+  "@proposalAmountRange": {
+    "placeholders": {
+      "min": {
+        "type": "String"
+      },
+      "max": {
+        "type": "String"
+      }
+    }
+  },
+  "proposalAmountOutOfRange": "Must be between {min} and {max}",
+  "@proposalAmountOutOfRange": {
+    "placeholders": {
+      "min": {
+        "type": "String"
+      },
+      "max": {
+        "type": "String"
+      }
+    }
+  },
+  "proposalEmployment": "Employment created",
+  "proposalSelfFull": "Self employed (full time)",
+  "proposalSelfPart": "Self employed (part time)",
+  "proposalWageFull": "Wage employed (full time)",
+  "proposalWagePart": "Wage employed (part time)",
+  "proposalMale": "Male",
+  "proposalFemale": "Female",
+  "proposalTotalSavings": "Total savings",
+  "proposalNoExistingLoan": "No existing loan",
+  "syncNoRegisters": "No registers are assigned to your account",
+  "syncNoRegistersDetail": "The server accepted your sign-in but has no registers for you to collect against. This is set up at the branch, not on this device — contact your branch office.",
+  "logoutConfirmTitle": "Sign out?",
+  "logoutConfirmPlain": "Downloaded member data will be removed from this device. You can download it again after signing in.",
+  "logoutConfirmPending": "{count, plural, =1{1 collection has} other{{count} collections have}} not reached the server yet. Signing out deletes {amount} of recorded collections permanently. Upload first if you can.",
+  "logoutAnyway": "Sign out and delete",
+  "logoutUploadFirst": "Upload first",
+  "@logoutConfirmPending": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "rowBreakdown": "Breakdown",
+  "rowAllocated": "Allocated {allocated} of {total}",
+  "rowAllocateRemainder": "Split the full amount across the lines below before this can be saved",
+  "rowOverpaidShort": "Overpaid — nothing to collect",
+  "rowTapToEdit": "Tap to edit",
+  "sheetSummary": "{done} of {total} collected",
+  "@rowAllocated": {
+    "placeholders": {
+      "allocated": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "@sheetSummary": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "memberCreateTitle": "Create member",
+  "memberSaving": "Saving...",
+  "memberGroup": "Group",
+  "memberAuthorizedPerson": "Authorized person",
+  "memberGender": "Gender",
+  "memberOther": "Other",
+  "memberAge": "Age",
+  "memberNationalId": "National ID",
+  "memberSmartCard": "Smart card",
+  "memberTinCertificate": "TIN certificate",
+  "memberMobileNumber": "Mobile number",
+  "memberSameAsPresent": "Permanent address is the same as present",
+  "memberCountry": "Country",
+  "memberDivision": "Division",
+  "memberDistrict": "District",
+  "memberUpazilla": "Upazilla",
+  "memberUnion": "Union",
+  "memberVillage": "Village",
+  "memberHomeLocation": "Home location",
+  "memberImage": "Image",
+  "memberSignature": "Signature",
+  "memberNidFront": "NID front",
+  "memberNidBack": "NID back",
+  "memberAcademicQualification": "Academic qualification",
+  "memberAdmissionFee": "Admission fee",
+  "memberPassbookFee": "Passbook fee",
+  "memberPassbookNo": "Passbook no.",
+  "memberVerificationNote": "Verification note",
+  "memberRemarks": "Remarks",
+  "memberCompulsorySavingsTarget": "Compulsory savings target",
+  "memberVolunteerSavingsTarget": "Volunteer savings target",
+  "memberInitialSavingsAmount": "Initial savings amount",
+  "memberIdentifierName": "Identifier name",
+  "memberRelationWith": "Relation with",
+  "memberReferenceMember": "Reference member",
+  "memberIncomeType": "Income type",
+  "memberIncomeAmount": "Income amount",
+  "memberFamilyMember": "Family member",
+  "memberChildren": "Children",
+  "memberTotalIncome": "Total income",
+  "memberResidentialHouseArea": "Residential house area",
+  "memberLocation": "Location",
+  "memberArableLandArea": "Arable land area",
+  "memberPreviouslyLoanReceiver": "Previously loan receiver",
+  "memberRelatedToOtherProgram": "Related to other program",
+  "memberMemberOfOtherOrganization": "Member of other organization",
+  "memberTapToUpload": "Add photo",
+  "memberTakePhoto": "Take photo",
+  "memberChooseFile": "Choose file",
+  "memberRemovePhoto": "Remove",
+  "memberCaptureFailed": "Could not take the photo. Try again, or choose a file instead.",
+  "memberFileAttached": "Attached",
+  "memberSelectGroup": "Select the group this member joins",
+  "memberFileReadError": "Could not read the selected file.",
+  "memberLocationRequired": "Select division, district, upazila, union and village for the present address.",
+  "memberLocationLoadFailed": "Could not load the location lists. Check your connection.",
+  "memberIsRented": "Rented",
+  "formAgeBetween22And48": "Age must be between 22 and 48 years",
+  "demoBanner": "DEMO",
+  "outboxEdit": "Edit",
+  "outboxDelete": "Delete",
+  "outboxDeleteConfirmTitle": "Delete this entry?",
+  "outboxDeleteConfirmCollection": "The collection for {member} on {date} will be removed from this device and the member will show as not collected. This cannot be undone.",
+  "@outboxDeleteConfirmCollection": {"placeholders": {"member": {"type": "String"}, "date": {"type": "String"}}},
+  "outboxDeleteConfirmOther": "This entry will be removed from this device. This cannot be undone.",
+  "outboxMayHaveReached": "This entry was already tried {count, plural, =1{once} other{{count} times}} and may have reached the server. Check with your supervisor before changing it.",
+  "@outboxMayHaveReached": {"placeholders": {"count": {"type": "int"}}},
+  "outboxCannotChangeSending": "This entry is being sent right now and can't be changed.",
+  "outboxCannotChangeUploaded": "The server already has this entry, so it can't be changed here.",
+  "outboxMemberMissing": "This member is no longer in the downloaded register, so the entry can't be edited. You can still delete it.",
+  "outboxCannotRead": "This entry's saved data can't be read, so it can't be edited. You can still delete it.",
+  "outboxEditSaved": "Saved. It will be sent on the next sync.",
+  "outboxDeleted": "Entry deleted.",
+  "collectionBeingSent": "This member's collection is being sent right now. Try again in a moment.",
+  "memberEditQueuedTitle": "Edit queued member",
+  "memberLookupKept": "Kept — connect to change",
+  "memberPhotoMissing": "The saved photo is no longer on this device. Take it again if needed.",
+  "memberQueuedUpdated": "Saved. It will be sent when there is a connection.",
+  "loanEditQueuedTitle": "Edit queued proposal",
+  "loanQueuedItemMissing": "{item} is no longer in the downloaded data. Please choose again.",
+  "@loanQueuedItemMissing": {"placeholders": {"item": {"type": "String"}}},
+  "loanQueuedUpdated": "Proposal updated. It stays saved on this device.",
+  "memberNidScanHint": "Take or choose NID front and back photos to auto-fill member details, or continue to enter manually.",
+  "memberNidScanning": "Scanning NID card…",
+  "memberNidScanSuccess": "NID details extracted. Review and edit in the next steps.",
+  "memberNidScanEmpty": "Could not read text from the NID photo. Try a clearer photo or enter manually.",
+  "memberNidScanFailed": "Failed to scan the NID photo. You can still enter details manually.",
+  "memberNidRescan": "Re-scan",
+  "memberNidPdfSkipOcr": "PDF attached. Auto-fill works with NID photos only.",
+  "memberNidAutoFilledFields": "Auto-filled: {fields}",
+  "@memberNidAutoFilledFields": {
+    "placeholders": {
+      "fields": {
+        "type": "String"
+      }
+    }
+  }
+}
